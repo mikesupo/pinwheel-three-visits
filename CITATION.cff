@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying mathematical preprint."
+type: software
+title: "Three Visits with Seven Units of Deletion Slack — verification files"
+authors:
+  - family-names: Moniz
+    given-names: Michael S.
+    orcid: "https://orcid.org/0009-0002-7869-5183"
+    affiliation: Solo Artificial Intelligence Laboratory
+version: "1.0"
+license: Apache-2.0
+repository-code: "https://github.com/mikesupo/pinwheel-three-visits"
+preferred-citation:
+  type: unpublished
+  title: "Three Visits with Seven Units of Deletion Slack"
+  authors:
+    - family-names: Moniz
+      given-names: Michael S.
+      orcid: "https://orcid.org/0009-0002-7869-5183"
+  year: 2026
+  doi: "10.5281/zenodo.25820751"
+  url: "https://doi.org/10.5281/zenodo.25820751"
+  version: "1.0"
+  notes: "Preprint, Solo Artificial Intelligence Laboratory. Paper under CC BY-NC-SA 4.0."
