@@ -1,0 +1,262 @@
+% Michael S. Moniz, S.A.I.L. | Preprint 1.0 | Compile twice with XeLaTeX
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.97in,top=0.94in,bottom=0.94in,headheight=25pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage{amsmath,unicode-math,booktabs,fancyhdr,xcolor,array,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Lato}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162C41}
+\definecolor{accent}{HTML}{006F6C}
+\definecolor{muted}{HTML}{475D70}
+\definecolor{line}{HTML}{B4CFCB}
+\definecolor{tint}{HTML}{ECF5F3}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+pdftitle={Three Visits with Seven Units of Deletion Slack},
+pdfauthor={Michael S. Moniz},pdfsubject={Finite pinwheel covering, preprint v1.0},
+pdfkeywords={finite pinwheel covering, three visits, complete rounds, Lean 4, scheduling}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\addfontfeatures{LetterSpace=7}#1}}
+\fancyhead[L]{\color{accent}\tagline{S.A.I.L. \quad / \quad MATHEMATICS}}
+\fancyhead[R]{\color{muted}\tagline{FINITE PINWHEEL COVERING \quad / \quad IV}}
+\fancyfoot[L]{\color{muted}\tagline{M. S. MONIZ \quad / \quad PREPRINT \quad 1.0}}
+\fancyfoot[R]{\color{accent}\tagline{30 DEC 2026 \qquad \thepage\enspace / \enspace 7}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.045}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\color{accent}#1\quad}{\sffamily\bfseries\fontsize{19}{22}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\proofend}{\unskip\nobreak\hfill{\color{accent}\rule{5pt}{5pt}}\par}
+\newcommand{\N}[1]{[#1]}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup\smallskip}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[1]{The results}{s1}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Three Visits with Seven Units\\of Deletion Slack\par}
+\vspace{4pt}
+{\sffamily\bfseries\large Michael S. Moniz}\quad{\sffamily Solo Artificial Intelligence Laboratory}\\[-1pt]
+{\small\sffamily\color{muted}\href{https://orcid.org/0009-0002-7869-5183}{ORCID 0009-0002-7869-5183}\quad / \quad Preprint v1.0\quad / \quad 30 December 2026}
+\panel{\lead{Abstract}In finite pinwheel covering, each of $n$ tasks must occur three times with a prescribed minimum gap. We give two sufficient conditions for rearranging a feasible word into three permutations of the tasks. The first bounds a signed sum of gap deficits after omitting one task. The second bounds, separately on each side, deviations of the second visits from their ranks. Each bound is seven, independent of $n$. In particular, every feasible instance with at most eight tasks admits three complete rounds. The proofs use finite local certificates checked in Lean. The unrestricted three-visit question remains unresolved here.}
+
+\sub{1\quad Two tests for complete rounds}
+Let $n\ge2$. A feasible word fills $3n$ consecutive slots, numbered from one, with exactly three occurrences of each of $n$ distinct tasks. Successive slots of task $i$ differ by at least the positive integer $f_i$. There is no wraparound. In a \emph{round word}, each successive block of $n$ slots is a permutation of all tasks. Different rounds may use different orders.
+
+Write $d_i=f_i-n$. For a task $P$ define its \emph{deletion slack} by
+\[
+ D(P)=-\sum_{i\ne P} d_i=\sum_{i\ne P}(n-f_i).
+\]
+Only the sum omits $P$. We keep $n$ fixed and retain negative terms. In a given feasible word, let $b_i$ be the second slot of $i$ minus $n$, and let $r_i$ be its one-based rank in increasing order of second slots.
+
+\lead{Theorem A\enspace / \enspace Deletion slack}If a feasible word exists and $D(P)\le7$ for some task $P$, a round word exists with the same requirements. The proof uses that particular $P$.
+
+\lead{Theorem B\enspace / \enspace Second-visit ranks}If a feasible word satisfies
+\[
+ \#\{i:b_i<r_i\}\le7 \qquad\text{and}\qquad \#\{i:b_i>r_i\}\le7,
+\]
+a round word exists with the same requirements. There is no bound on $D(P)$ here.
+
+\lead{Corollary C}Any feasible instance without a round word has $n\ge9$ and $D(P)\ge8$ for every $P$. In every feasible word at least eight adjusted second visits lie strictly below rank or at least eight lie strictly above rank.
+
+\sub{Relation to earlier work}
+Kanellopoulos [1] proved the two-visit separation property and asked about further visits. Earlier work gives failures for five or more visits [2], a guarantee when exactly one required gap exceeds $n$ [3], and a four-visit classification through twelve tasks [4]. Here the two criteria allow several gaps above $n$. We make no claim that seven is optimal.
+
+\newpage
+\sect{2}{Choosing the middle round}
+Write the three slots of task $i$ as $a_i,n+b_i,2n+c_i$. Distinct slots imply that each coordinate list is injective. In particular,
+\begin{equation}
+ a_i\ge1,\qquad a_i+d_i\le b_i,\qquad b_i+d_i\le c_i,\qquad c_i\le n.
+\end{equation}
+The adjusted coordinates can fall outside $[1,n]$. We use disjointness of actual slots across different visit numbers in Section 5.
+
+\sub{Filling the outer rounds}
+Choose a permutation $y$ of the column numbers $1,\ldots,n$ for the second visits. The third row needs a permutation $z$ with $z_i\ge v_i$, where $v_i=y_i+d_i$. It exists precisely when
+\begin{equation}
+ \#\{i:v_i\le j\}\ge j\qquad(1\le j\le n).
+\end{equation}
+The first $j$ slots require that many available tasks. Conversely, place the tasks in order of increasing $v_i$, breaking ties arbitrarily. Condition (2) guarantees that the $j$th task can occupy slot $j$.
+
+For the first row use the same test in reversed time. The data become
+\[
+ (a,b,c,y)\longmapsto(n+1-c,\ n+1-b,\ n+1-a,\ n+1-y).
+\]
+Reverse the resulting third row to obtain the original first row. Once $y$ is fixed, these two assignments are independent. For each $j$, at most $n-j$ of the distinct integers $c_i\le n$ exceed $j$. Thus (2) holds at $j$ whenever every task has $v_i\le c_i$ or $v_i\le j$.
+
+\sub{A local sufficient condition}
+Consider $q\ge1$ tasks listed in increasing order of $b$, with $b_i<i$ for $1\le i\le q$. We want to assign these tasks the first $q$ middle columns. Let $A_i$ be the rank of $a_i$ among their first slots and put $B_i=\max(b_i,i-q)$. Then $A_i\le a_i$. Both arguments in the maximum increase strictly, so $B$ increases strictly and $1-q\le B_i\le i-1$.
+
+For a permutation $Y$ of $1,\ldots,q$ with $Y_i\ge B_i$, set
+\begin{equation}
+ U_i=Y_i+B_i-A_i,\qquad t=\max\bigl(\{2\}\cup\{U_i:Y_i>B_i\}\bigr).
+\end{equation}
+Call $Y$ a \emph{witness} if at least $j$ values of $U$ are at most $j$ for every integer $1\le j<t$. In particular $t\le q+1$ for a witness.
+
+\lead{Transfer to the full word}Set $y_i=Y_i$ in the group. By (1), $d_i\le b_i-a_i\le B_i-A_i$, giving $v_i\le U_i$. The group therefore supplies (2) for $j<t$. If $B_i>b_i$, then $B_i=i-q\le0<Y_i$. Thus every move $y_i>b_i$ enters the maximum in (3). An unchanged task has $v_i\le c_i$. For $j\ge t$, (2) therefore follows if every outside task has $v_i\le c_i$ or $v_i\le2$. Also $y_i\ge b_i$ throughout the group, so its reversed releases are bounded by the reversed $c_i$.
+
+\newpage
+\sect{3}{The finite checks and the rank test}
+A tuple $B$ is admissible at width $q$ when it consists of strictly increasing integers with $1-q\le B_i\le i-1$. For a given $A,B$, we test existence of a witness as in (3).
+
+\lead{Local fact I}For $1\le q\le7$, every admissible $B$ and every permutation $A$ of $1,\ldots,q$ admit a witness.
+
+\lead{Local fact II}At $q=8$ with $B=(0,1,\ldots,7)$, a witness exists for every permutation $A$ for which $A_k=k+4$ at some $1\le k\le4$.
+
+\sub{Certificate proof}
+For I, enumerate $B$ by choosing $q$ integers from $1-q,\ldots,q-1$ and placing them in increasing order. The need to leave $q-i$ larger entries gives $B_i\le i-1$. This accounts for all $\binom{2q-1}{q}$ tuples. Pair each with all $q!$ permutations of the first-slot ranks.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\sffamily Width & \sffamily Tuples $B$ & \sffamily Orders $A$ per tuple & \sffamily Pairs with witnesses\\
+\midrule
+1 & 1 & 1 & 1\\
+2 & 3 & 2 & 6\\
+3 & 10 & 6 & 60\\
+4 & 35 & 24 & 840\\
+5 & 126 & 120 & 15,120\\
+6 & 462 & 720 & 332,640\\
+7 & 1,716 & 5,040 & 8,648,640\\
+\midrule
+8, restricted & 1 & 16,296 & 16,296\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The archive gives certificates for all rows. At widths through seven, a record may cover several tuples. For a fixed $A$ and proposed $Y$, the checker bounds $U$ at the largest allowed coordinates and accounts for a coordinate that changes from equality to a strict move. A coverage proof combines these records over all admissible tuples. If a free coordinate drops below $Y_i$ from equality, its new upper bound is at most the old $U_i-1$. The checker requires that quantity to be at most the certified threshold. For II, insert 1 in every position of each permutation of $2,\ldots,8$, retain exactly the orders satisfying the displayed condition, and check each stored witness. Section 7 describes a second enumeration using no stored witnesses.
+
+\sub{Proof of Theorem B}
+In second-visit order, $b_i-r_i$ is nondecreasing because successive integer slots differ by at least one. The strict negative deviations form a prefix. Positive deviations form a suffix, which becomes a negative prefix in reverse time. Each has size at most seven.
+
+Apply I to each nonempty prefix in its own orientation. Keep each intervening task at rank, where $y_i=b_i$. The two repaired groups use disjoint columns. In forward time the suffix moves weakly left, so all tasks outside the prefix have $v_i\le c_i$. Section 2 supplies the forward test. If the prefix is empty, every task already has that bound. Reversal gives the other test, and the two outer permutations complete the word.\proofend
+
+\newpage
+\sect{4}{Splitting at the designated task}
+We prove Theorem A. Fix $P$ with $D(P)\le7$. Order the other $n-1$ tasks by increasing $b$. A task of rank $j$ in this shorter list belongs to $L$ if $b_i\le j$ and to $R$ otherwise. As in Section 3, $L$ is a prefix. Write $p=|L|$ and $h=p+1$. Assign preliminary middle columns $m_i$ in the following order.
+\[
+ \underbrace{1,\ldots,p}_{L}\quad
+ \underbrace{p+1}_{P}\quad
+ \underbrace{p+2,\ldots,n}_{R}
+\]
+Then $b_i\le m_i$ on $L$ and $b_i\ge m_i$ on $R$. In reverse time rank $j$ among the other tasks becomes $n-j$. The integral alternative $b_i>j$ is equivalent to $n+1-b_i\le n-j$. Thus the sides exchange roles and the new preliminary columns are $n+1-m_i$.
+
+\sub{Two nonnegative budgets}
+Let $\ell=-\sum_{i\in L}d_i$ and $\rho=-\sum_{i\in R}d_i$. In sums below, the subscript specifies the set of tasks and we suppress individual task indices. Expanding gives
+\begin{equation}
+\begin{aligned}
+ \ell &=\sum_L(a-m)+\sum_L(m-b)+\sum_L(b-a-d),\\
+ \rho &=\sum_R(b-m)+\sum_R(m-c)+\sum_R(c-b-d).
+\end{aligned}
+\end{equation}
+All six sums are nonnegative. For the first sum, the $p$ distinct positive first slots sum to at least $1+\cdots+p$. For the middle sum on $R$, the distinct $c_i\le n$ sum to at most $(h+1)+\cdots+n$. The other terms are individually nonnegative by (1) and the construction of $m$. Consequently $\ell+\rho=D(P)\le7$, and both budgets are at most seven.
+
+\sub{When the pivot stays in its column}
+Include $P$ in the repair of $L$ precisely when
+\begin{equation}
+ b_P<h\qquad\text{and}\qquad h+d_P>2.
+\end{equation}
+Apply the same rule in reverse time to $R$. That rule requires $b_P>h$, so the repairs cannot both include $P$. If neither does, set $y_P=h$.
+
+Suppose (5) fails. On $L$, the tasks with $b_i<m_i$ form an initial group of size $q$. Each contributes at least one to $\sum_L(m-b)$, so $q\le\ell\le7$. Repair this group using I if $q>0$ and keep the remaining columns of $L$. On $R$ the reflected repair gives $y_i\le b_i$. If it includes $P$, then $y_P\le b_P$ as well. Otherwise $P$ keeps $h$, and failure of (5) implies $v_P\le c_P$ or $v_P\le2$. Section 2 now applies when $q>0$.
+
+If $q=0$ and $L$ is nonempty, its first task has $b_i=y_i=1$ and $d_i\le0$ by (1). It supplies the test at $j=1$. If $L$ is empty and $b_P<h=1$, then $d_P\le b_P-a_P\le-1$, so $h+d_P\le0$. In the other empty-side cases every release is at most its $c_i$. All tests for $j\ge2$ follow directly from the outside bounds.
+
+\newpage
+\sect{5}{Why eight is the last local width}
+Assume (5) and put $S=L\cup\{P\}$. All $h$ adjusted second times on $S$ are at most $h-1$. Being distinct integers, they are strictly below their respective local ranks. We show that the entire group fits one of the two finite checks.
+
+\sub{Counting actual slots}
+Let $H(k)=k(k+1)/2$. On $S$ we have $\sum_S b\le H(h)-h$, $\sum_S a\ge H(h)$ and $\sum_S d=d_P-\ell$. Summing the first gap inequalities gives
+\begin{equation}
+ h+d_P\le\ell .
+\end{equation}
+The first $n+h-1$ slots already contain the $h$ second visits of $S$. At most $n-1$ first visits fit there, hence the latest first visit is at least $n+h$. The other $n-1$ first slots sum to at least $H(n-1)$. Thus $\sum_{\mathrm{all}}a\ge H(n)+h$.
+
+On $R$, (1) gives $\sum_R a\le\sum_R b+\rho$. By (4), $\sum_R(b-m)\le\rho$. Since $\sum_R m=H(n)-H(h)$, subtracting the resulting upper bound on $\sum_R a$ yields
+\[
+ \sum_S a\ge H(h)+h-2\rho .
+\]
+Substitute this stronger bound in the derivation of (6) to obtain
+\begin{equation}
+ h+d_P\le\ell+2\rho-h .
+\end{equation}
+By (5) and integrality, $h+d_P\ge3$. Then (6) gives $\ell\ge3$, so $\rho\le4$. It follows from (7) that $h\le7+4-3=8$.
+
+\sub{The equality case}
+For $h\le7$, fact I applies. If $h=8$, equality throughout the last bound forces $\ell=3$, $\rho=4$ and $d_P=-5$. Now
+\[
+ 36\le\sum_S a\le\sum_S b-\sum_S d\le28+8=36 .
+\]
+Hence the first slots are exactly $1,\ldots,8$ and the adjusted second slots exactly $0,\ldots,7$. Every first gap on $S$ is tight. The local ranks $A_i$ are the actual first slots and clipping leaves $B$ unchanged. In local position $k$ of $P$ we have $k-1-A_k=-5$, hence $A_k=k+4$ and $k\le4$. This is precisely the hypothesis of fact II.
+
+Assign the resulting permutation to columns $1,\ldots,h$. On $S$, $y_i\ge b_i$ protects the reverse test. Outside $S$, $y_i\le b_i$ protects the forward test. The remaining side uses the non-inclusion argument of Section 4. If the right side includes $P$ instead, reverse the input and reverse the resulting round word. The assigned blocks are disjoint, and Section 2 gives both outer rows. This proves Theorem A.\proofend
+
+\newpage
+\sect{6}{The eight-task consequence and its boundary}
+\lead{Proof of Corollary C}If every adjusted second visit lay below rank, the last second visit would occur by slot $2n-1$. The first $2n-1$ slots would have to contain $2n$ distinct first and second visits. This is impossible. Reversing time rules out every adjusted second visit lying above rank. Thus each count is at most $n-1$, and Theorem B applies whenever $n\le8$.
+
+If no round word exists, every feasible input word violates the hypothesis of Theorem B. By Theorem A, every choice of $P$ must also have $D(P)>7$. All quantities are integral, giving the stated bounds.\proofend
+
+\sub{A word that reaches the eighth local position}
+Take nine tasks with the following minimum gaps. The second and third data rows refer to the input word below. The last row compares each adjusted second time with its rank among all nine.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+\sffamily Task & $P$ & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $G$ & $R$\\
+\midrule
+Required gap $f_i$ &4&9&9&9&9&8&8&8&5\\
+First slot $a_i$ &5&1&2&3&4&6&7&8&17\\
+Adjusted second $b_i$ &0&1&2&3&4&5&6&7&13\\
+Deviation $b_i-r_i$ &$-1$&$-1$&$-1$&$-1$&$-1$&$-1$&$-1$&$-1$&4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\panel{\centering\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}l@{\qquad}c@{\quad}c@{\quad}c@{}}
+\tagline{SLOTS} &\sffamily 1--9 &\sffamily 10--18 &\sffamily 19--27\\
+\sffamily Input &\texttt{ABCD\textcolor{accent}{P}EFG\textcolor{accent}{P}}&\texttt{ABCDEFGR\textcolor{accent}{P}}&\texttt{ABCRDEFGR}\\
+\sffamily Rounds &\texttt{ABCDEFGR\textcolor{accent}{P}}&\texttt{ABCDEFG\textcolor{accent}{P}R}&\texttt{AB\textcolor{accent}{P}CDEFRG}
+\end{tabular}}
+In the input, $P$ occurs at slots $5,9,18$ and $R$ at $17,22,27$. The first block repeats $P$ and omits $R$. Removing $P$ from the ranking gives $p=7$, $\ell=3$ and $\rho=4$. Thus $D(P)=7$, $h=8$ and $h+d_P=3$. This reaches the equality case of Section 5. Eight visits lie below rank, so Theorem B does not apply to this input. In the displayed round word all deviations vanish. The distinction concerns the particular input word.
+
+\sub{An exact value at the pivot}
+Section 5 requires the value $-5$ at $P$. A smaller difference elsewhere is possible. With tasks $1,\ldots,9$, gaps $(8,4,3,9,11,9,11,9,5)$ and $P=2$, consider the input
+\[
+ \mathtt{154762831\quad 234567892\quad 314965879}.
+\]
+Here $D(2)=7$ and $h=8$. In the group of eight, $B-A=(-1,-5,-6,0,2,0,2,0)$. The minimum is $-6$. The archive checks this example and an explicit round word in \texttt{Minimum007.lean}.
+
+\newpage
+\sect{7}{Formal verification and references}
+We use the minimum-gap formulation of [1, Definition 2]. Lemma 3 and Section 6 of [1] motivate the question about complete blocks. In a feasible word, $2f_i\le3n-1$. Hence the gap condition is equivalent to allowing at most one occurrence of $i$ in every window of $f_i$ consecutive slots. A closer pair fits in such a window, shifting the window left at the right endpoint if necessary.
+
+The companion archive uses Lean 4.19.0 and its standard library. Run \texttt{replay.sh} as directed in the README. The main declarations in namespace \texttt{Three} use the same task list and gap function in the premise and conclusion.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\sffamily Result & \sffamily Declaration & \sffamily Source\\
+\midrule
+Theorem A & \texttt{claimA7}, \texttt{claimA\_note} & \texttt{ClaimA.lean}\\
+Theorem B & \texttt{claimB7}, \texttt{claimB\_note} & \texttt{Final7.lean}, \texttt{Scope.lean}\\
+Corollary C & \texttt{upToEight}, \texttt{necessaryBoth} & \texttt{Boundary.lean}, \texttt{ClaimA.lean}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The proofs use task labels with decidable equality. The formal gap function takes integer values, so the statements cover the positive requirements used here. The finite certificates use \texttt{decide +kernel}. No compiled decision or table hypothesis is needed in the final statements. Lean checks the restricted fact II used here. A separate C++ enumeration checks the larger set of 34,176 orders with $\min_i(B_i-A_i)\le-5$. Among all 40,320 orders at $B=(0,\ldots,7)$, exactly 13 lack a local witness. Each has minimum at least $-4$. These failures concern the sufficient local test only. The standalone search generates every legal $Y$ and tries candidates until one works or all fail. It counts $U_i$ in integer buckets and checks cumulative counts through $t-1$. The enumeration and separate global schedule checks lie outside the formal theorem statements.
+
+\sub{References}
+{\small
+\hangindent=1.7em [1]\quad S. Kanellopoulos. \emph{Finite Pinwheel Covering}. ISAAC 2026, LIPIcs 399, 45:1--45:16.\\\doi{10.4230/LIPIcs.ISAAC.2026.45}\par
+\hangindent=1.7em [2]\quad M. S. Moniz. \emph{When finite pinwheel schedules cannot be split into rounds}. Preprint, 2026.\\\doi{10.5281/zenodo.25315527}\par
+\hangindent=1.7em [3]\quad M. S. Moniz. \emph{One extra recovery requirement in finite pinwheel covering}. Preprint v1.1, 2026.\\\doi{10.5281/zenodo.25471237}\par
+\hangindent=1.7em [4]\quad M. S. Moniz. \emph{Four Visits, Twelve Tasks}. Preprint v1.0, 2026.\\\doi{10.5281/zenodo.25515690}\par}
+\smallskip
+{\small\lead{Contributions and review}Michael S. Moniz directed the research. ChatGPT (Astra) developed proofs, computations, formalizations and the manuscript. Claude contributed proof components and technical review. Grok, reporting no prior role, reviewed the mathematical note and selected interfaces and ran finite checks. It did not run Lean. The laboratory ran Lean separately. This is AI-assisted review. No external peer review or priority claim is made.\par}
+{\sffamily\footnotesize\color{muted}© 2026 Michael S. Moniz. Paper and documentation \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}. Code \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.}
+\end{document}
