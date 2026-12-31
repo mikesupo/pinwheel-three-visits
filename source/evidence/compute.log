@@ -1,0 +1,112 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+v24.24.0
+q=1 tuples=1 pairs=1 failures=0
+q=2 tuples=3 pairs=6 failures=0
+q=3 tuples=10 pairs=60 failures=0
+q=4 tuples=35 pairs=840 failures=0
+q=5 tuples=126 pairs=15120 failures=0
+q=6 tuples=462 pairs=332640 failures=0
+q=7 tuples=1716 pairs=8648640 failures=0
+no local witness A=24561378 min=-3 legal columns exhausted=128
+no local witness A=24613578 min=-4 legal columns exhausted=128
+no local witness A=25613478 min=-4 legal columns exhausted=128
+no local witness A=34561278 min=-3 legal columns exhausted=128
+no local witness A=34612578 min=-4 legal columns exhausted=128
+no local witness A=35612478 min=-4 legal columns exhausted=128
+no local witness A=42613578 min=-4 legal columns exhausted=128
+no local witness A=43612578 min=-4 legal columns exhausted=128
+no local witness A=45612378 min=-4 legal columns exhausted=128
+no local witness A=45613278 min=-4 legal columns exhausted=128
+no local witness A=45613287 min=-4 legal columns exhausted=128
+no local witness A=45621378 min=-4 legal columns exhausted=128
+no local witness A=45621387 min=-4 legal columns exhausted=128
+q=8 tuples=1 pairs=40320 failures=13
+at most -5: 34176, contains -5: 16296
+total for 1 through 7: 8997307
+input [1, 5, 4, 7, 6, 2, 8, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 1, 4, 9, 6, 5, 8, 7, 9] requirements [8, 4, 3, 9, 11, 9, 11, 9, 5] P 2 h 8
+A (1, 6, 8, 3, 2, 5, 4, 7) B [0, 1, 2, 3, 4, 5, 6, 7] B-A [-1, -5, -6, 0, 2, 0, 2, 0]
+rounds [1, 5, 4, 7, 6, 2, 8, 3, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 1, 4, 9, 6, 5, 8, 7]
+{ total: 8997307, limit: 34176, exceptional: 13, raw: 7225 }
+rows [
+  5, 1, 2, 4,
+  3, 6, 7
+] [
+  4, 3, 1, 5,
+  2, 6, 7
+] [
+  3, 4, 1, 6,
+  2, 7, 5
+] widths [ 5, 0 ]
+rows [
+  9, 1, 2, 3, 4,
+  5, 6, 7, 8
+] [
+  8, 1, 2, 3, 4,
+  5, 6, 7, 9
+] [
+  3, 1, 2, 4, 5,
+  6, 7, 9, 8
+] widths [ 8, 1 ]
+rows [
+  7, 1, 2, 3,
+  4, 5, 6, 8
+] [
+  7, 1, 2, 3,
+  4, 5, 6, 8
+] [
+  8, 1, 2, 4,
+  5, 6, 7, 3
+] widths [ 7, 0 ]
+Review and boundary controls passed
+{
+  n: 2,
+  words: 10,
+  all: 20,
+  six: 0,
+  seven: 0,
+  expanded: 0,
+  both: 0,
+  maxBlock: 1
+}
+{
+  n: 3,
+  words: 280,
+  all: 860,
+  six: 0,
+  seven: 0,
+  expanded: 0,
+  both: 136,
+  maxBlock: 2
+}
+{
+  n: 4,
+  words: 15400,
+  all: 45992,
+  six: 11696,
+  seven: 13776,
+  expanded: 728,
+  both: 14792,
+  maxBlock: 3
+}
+{
+  n: 5,
+  words: 1401400,
+  all: 829981,
+  six: 232352,
+  seven: 367326,
+  expanded: 16654,
+  both: 231075,
+  maxBlock: 4
+}
+{
+  n: 6,
+  words: 190590400,
+  all: 10399469,
+  six: 2792430,
+  seven: 5467832,
+  expanded: 90950,
+  both: 2199009,
+  maxBlock: 5
+}
+COMPUTATION PASS
