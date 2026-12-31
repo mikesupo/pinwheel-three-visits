@@ -1,0 +1,12 @@
+Three Visits with Seven Units of Deletion Slack
+Michael S. Moniz  |  Solo Artificial Intelligence Laboratory
+Copyright © 2026 Michael S. Moniz
+
+The paper, LaTeX source and documentation are licensed under Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Original code, supporting machine-readable certificates and test data
+in verification/ are distributed under Apache License 2.0.
+See LICENSE-CODE.txt. Third-party materials retain their own licenses.
